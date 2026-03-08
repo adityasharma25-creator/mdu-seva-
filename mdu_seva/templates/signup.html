@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - MDU Seva</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="login-page">
+
+<div class="login-container">
+    <div class="login-card glass">
+        <div class="login-header">
+            <div class="logo">MDU Seva</div>
+            <p>Create your account</p>
+        </div>
+
+        {% if error %}
+        <div class="auth-alert">{{ error }}</div>
+        {% endif %}
+
+        <div class="login-role-toggle signup-role-toggle" data-active="student">
+            <button type="button" class="role-toggle-btn active" data-role="student">
+                <i class="fas fa-user-graduate"></i> Student
+            </button>
+            <button type="button" class="role-toggle-btn" data-role="admin">
+                <i class="fas fa-user-shield"></i> Admin
+            </button>
+        </div>
+        
+        <form method="POST" id="signup-form">
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-user"></i>
+                    <input type="text" name="name" placeholder="Full name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="Email address" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required>
+                </div>
+            </div>
+
+            <!-- All public signups are students; admin role is approved manually from database -->
+            
+            <button type="submit" class="login-btn" id="signup-submit-btn">Sign Up</button>
+        </form>
+
+        <div class="login-footer" id="signup-role-note">
+            <p>By default, this form creates <strong>student</strong> accounts.</p>
+            <p>Admin accounts are created only by approved staff in the system database.</p>
+        </div>
+
+        <div class="login-footer">
+            <p>Already have an account?</p>
+            <p><a href="/login">Log in instead</a></p>
+        </div>
+    </div>
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
+

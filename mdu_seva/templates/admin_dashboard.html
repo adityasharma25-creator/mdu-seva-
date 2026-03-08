@@ -1,0 +1,54 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+    <div class="complaints-section">
+        <h2>Recent Complaints</h2>
+        <div class="complaints-list">
+            {% if not complaints %}
+                <div class="no-data">No complaints submitted yet.</div>
+            {% else %}
+                {% for c in complaints %}
+                <div class="complaint-card {{ c.status|lower }}">
+                    <div class="complaint-header">
+                        <span class="category-badge">{{ c.category }}</span>
+                        <span class="status-badge">{{ c.status }}</span>
+                    </div>
+                    <div class="complaint-body">
+                        <p class="description"><strong>Student:</strong> {{ c.student_name or 'Unknown' }} ({{ c.student_email or 'N/A' }})</p>
+                        <p class="description">{{ c.description }}</p>
+                        {% if c.assigned_teacher_name or c.assigned_teacher_phone %}
+                        <p class="description">
+                            <strong>Assigned Teacher:</strong>
+                            {{ c.assigned_teacher_name or 'Not set' }}
+                            {% if c.assigned_teacher_phone %} | {{ c.assigned_teacher_phone }}{% endif %}
+                        </p>
+                        {% endif %}
+                    </div>
+                    <div class="complaint-footer">
+                        <form action="/update_status" method="POST" class="status-form">
+                            <input type="hidden" name="id" value="{{ c.id }}">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select name="status">
+                                    <option value="Pending" {% if c.status == 'Pending' %}selected{% endif %}>Pending</option>
+                                    <option value="In Progress" {% if c.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                                    <option value="Resolved" {% if c.status == 'Resolved' %}selected{% endif %}>Resolved</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Assigned Teacher Name</label>
+                                <input type="text" name="assigned_teacher_name" value="{{ c.assigned_teacher_name or '' }}" placeholder="e.g., Dr. Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label>Assigned Teacher Phone</label>
+                                <input type="text" name="assigned_teacher_phone" value="{{ c.assigned_teacher_phone or '' }}" placeholder="e.g., 9876543210">
+                            </div>
+                            <button type="submit" class="submit-btn">Update</button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

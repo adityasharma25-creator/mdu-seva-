@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title or "Dashboard - MDU Seva" }}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        MDU Seva
+        {% if session.role == "admin" %}
+        <span>Admin</span>
+        {% else %}
+        <span>Student</span>
+        {% endif %}
+    </div>
+    <div class="user-info">
+        {% if session.role == "admin" %}
+        <a href="/admin/manage-users" class="manage-users-link"><i class="fas fa-users-cog"></i> Manage Users</a>
+        {% endif %}
+        <span>{{ session.user_name or "User" }}</span>
+        <a href="/logout" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+</header>
+
+<div class="container">
+    <div class="dashboard-header">
+        <h1>{{ header_title }}</h1>
+        <p>{{ header_subtitle }}</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <i class="fas fa-inbox"></i>
+            <div class="stat-info">
+                <h3>{{ complaints|length }}</h3>
+                <p>Total Complaints</p>
+            </div>
+        </div>
+        <div class="stat-card pending">
+            <i class="fas fa-clock"></i>
+            <div class="stat-info">
+                <h3>{{ complaints|selectattr('status', 'equalto', 'Pending')|list|length }}</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+        <div class="stat-card resolved">
+            <i class="fas fa-check-circle"></i>
+            <div class="stat-info">
+                <h3>{{ complaints|selectattr('status', 'equalto', 'Resolved')|list|length }}</h3>
+                <p>Resolved</p>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}{% endblock %}
+</div>
+
+<script src="/static/script.js"></script>
+</body>
+</html>
+

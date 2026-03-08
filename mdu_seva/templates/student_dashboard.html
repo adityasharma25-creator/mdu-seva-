@@ -1,0 +1,53 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+    <div class="grid-layout">
+        <!-- Complaint Form -->
+        <div class="side-panel">
+            <div class="card glass">
+                <h3><i class="fas fa-paper-plane"></i> Submit New Complaint</h3>
+                <form method="POST" action="/submit_complaint">
+                    <div class="form-group">
+                        <textarea name="description" placeholder="Describe your problem here (e.g., Water leakage in Room 102)..." required></textarea>
+                        <small>Provide clear details so we can route and resolve your complaint faster.</small>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Complaint</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Complaints History -->
+        <div class="main-content">
+            <div class="section-title">
+                <h2><i class="fas fa-history"></i> Your Complaint History</h2>
+            </div>
+            
+            <div class="complaints-list">
+                {% if not complaints %}
+                    <div class="no-data">You haven't submitted any complaints yet.</div>
+                {% else %}
+                    {% for c in complaints %}
+                    <div class="complaint-card {{ c.status|lower }}">
+                        <div class="complaint-header">
+                            <span class="category-badge">{{ c.category }}</span>
+                            <span class="status-badge status-{{ c.status|lower|replace(' ', '-') }}">{{ c.status }}</span>
+                        </div>
+                        <div class="complaint-body">
+                            <p class="description">{{ c.description }}</p>
+                        </div>
+                        <div class="complaint-footer">
+                            <span class="complaint-id">ID: #{{ c.id }}</span>
+                            {% if c.assigned_teacher_name or c.assigned_teacher_phone %}
+                            <span class="complaint-id">
+                                Teacher: {{ c.assigned_teacher_name or 'Not assigned yet' }}
+                                {% if c.assigned_teacher_phone %} | {{ c.assigned_teacher_phone }}{% endif %}
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

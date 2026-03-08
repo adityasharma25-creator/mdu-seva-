@@ -1,0 +1,27 @@
+{% extends "dashboard_base.html" %}
+
+{% block content %}
+    <div class="card glass">
+        <h2><i class="fas fa-user-shield"></i> Promote User to Admin</h2>
+        <p style="margin-top: 0.5rem; color: var(--text-muted);">
+            adityasharma8492@gmail.com
+        </p>
+
+        <form method="POST" style="margin-top: 1rem; max-width: 400px;">
+            <div class="form-group">
+                <div class="input-with-icon">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" name="email" placeholder="User email" required>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">Make Admin</button>
+        </form>
+
+        {% if message %}
+        <div class="auth-alert" style="margin-top: 1rem;">
+            {{ message }}
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
+
